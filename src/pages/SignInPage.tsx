@@ -8,6 +8,7 @@ export default function SignInPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [name, setName] = useState("");
   useEffect(() => {
     getSession().then((session) => {
       if (session) navigate("/welcome", { replace: true });
@@ -21,7 +22,7 @@ export default function SignInPage() {
       if (mode === "signin") {
         await signIn(email, password);
       } else {
-        await signUp(email, password);
+        await signUp(email, password, name);
       }
       navigate("/welcome");
     } catch (err) {
@@ -46,6 +47,19 @@ export default function SignInPage() {
         </h1>
 
         <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
+          {!isSignIn && (
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+              Name
+              <input
+                type="text"
+                required
+                maxLength={60}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 font-normal focus:border-sapphire-600 focus:outline-none"
+              />
+            </label>
+          )}
           <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
             Email
             <input
