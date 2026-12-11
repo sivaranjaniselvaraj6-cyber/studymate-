@@ -9,6 +9,7 @@ const navItems = [
   { to: "/analytics", label: "Progress & Analytics" },
   { to: "/history", label: "History" },
   { to: "/settings", label: "Settings" },
+  { to: "/assistant", label: "Study Assistant" },
 ];
 
 export default function Sidebar() {
