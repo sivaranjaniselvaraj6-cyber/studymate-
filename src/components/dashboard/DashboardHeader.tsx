@@ -1,5 +1,5 @@
 import { formatToday, getGreeting } from "../../utils/date";
-
+import { Link } from "react-router";
 const motivation = "Keep the momentum going, one session at a time.";
 
 export default function DashboardHeader() {
@@ -20,12 +20,12 @@ export default function DashboardHeader() {
           <p className="mt-4 text-lg text-ink">{motivation}</p>
         </div>
 
-        <button
-          type="button"
+        <Link
+          to="/skills"
           className="rounded-full bg-accent px-6 py-3 font-medium text-white"
         >
           New skill →
-        </button>
+        </Link>
       </div>
     </header>
   );
