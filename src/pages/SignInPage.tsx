@@ -1,7 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
-import { signIn, signUp } from "../services/auth";
-
+import { getSession, signIn, signUp } from "../services/auth";
 export default function SignInPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -9,7 +8,11 @@ export default function SignInPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-
+  useEffect(() => {
+    getSession().then((session) => {
+      if (session) navigate("/welcome", { replace: true });
+    });
+  }, [navigate]);
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
