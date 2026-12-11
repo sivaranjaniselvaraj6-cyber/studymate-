@@ -11,3 +11,10 @@ export type NewSkill = {
   description?: string;
   estimatedHours?: number | null;
 };
+export type Subtopic = {
+  id: string;
+  skillId: string;
+  name: string;
+  completed: boolean;
+  position: number;
+};
