@@ -5,21 +5,43 @@ import DailyProgress from "../components/dashboard/DailyProgress";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import StatsRow from "../components/dashboard/StatsRow";
 import { useSkills } from "../hooks/useSkills";
+import { useStudySessions } from "../hooks/useStudySessions";
 import { useSubtopics } from "../hooks/useSubtopics";
 import { calculateProgress } from "../services/subtopics";
+import {
+  hoursRemaining,
+  secondsToHours,
+  totalSecondsForSkill,
+  totalSecondsToday,
+} from "../utils/studyTime";
 
-const stats = [
-  { label: "Active skills", value: "6" },
-  { label: "Topics completed", value: "41" },
-  { label: "Total study hours", value: "128" },
-  { label: "Today", value: "63%" },
-];
+const DAILY_GOAL_HOURS = 4;
 
 export default function DashboardPage() {
   const { skills, loading: skillsLoading } = useSkills();
   const { subtopics, loading: subtopicsLoading } = useSubtopics();
+  const { sessions, loading: sessionsLoading } = useStudySessions();
 
-  const loading = skillsLoading || subtopicsLoading;
+  const loading = skillsLoading || subtopicsLoading || sessionsLoading;
+
+  const todaySeconds = totalSecondsToday(sessions);
+  const todayHours = secondsToHours(todaySeconds);
+  const todayPercent = Math.min(
+    100,
+    Math.round((todayHours / DAILY_GOAL_HOURS) * 100),
+  );
+
+  const totalHours = secondsToHours(
+    sessions.reduce((sum, s) => sum + s.durationSeconds, 0),
+  );
+  const completedTopics = subtopics.filter((s) => s.completed).length;
+
+  const stats = [
+    { label: "Active skills", value: String(skills.length) },
+    { label: "Topics completed", value: String(completedTopics) },
+    { label: "Total study hours", value: totalHours.toFixed(1) },
+    { label: "Today", value: `${todayPercent}%` },
+  ];
 
   const activeSkills: ActiveSkill[] = skills.map((skill) => {
     const mine = subtopics.filter((s) => s.skillId === skill.id);
@@ -34,17 +56,20 @@ export default function DashboardPage() {
           ? "No subtopics yet"
           : "All subtopics done",
       progress: calculateProgress(mine),
-      hoursLeft: skill.estimatedHours ?? 0,
+      hoursLeft: hoursRemaining(
+        skill.estimatedHours,
+        totalSecondsForSkill(sessions, skill.id),
+      ),
     };
   });
 
   return (
     <div className="pb-16">
       <DashboardHeader />
-      <DailyProgress studiedHours={2.5} goalHours={4} />
+      <DailyProgress studiedHours={todayHours} goalHours={DAILY_GOAL_HOURS} />
       <StatsRow stats={stats} />
       {loading ? (
-        <p className="px-10 pt-16 text-sapphire-600">Loading your skills…</p>
+        <p className="px-10 pt-16 text-sapphire-600">Loading your dashboard…</p>
       ) : (
         <ContinueLearning skills={activeSkills} />
       )}
