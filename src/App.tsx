@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AppShell from "./components/layout/AppShell";
+import AnalyticsPage from "./pages/AnalyticsPage";
 import DashboardPage from "./pages/DashboardPage";
 import PlannerPage from "./pages/PlannerPage";
 import SettingsPage from "./pages/SettingsPage";
@@ -34,6 +35,7 @@ function App() {
           <Route path="/skills" element={<SkillsPage />} />
           <Route path="/planner" element={<PlannerPage />} />
           <Route path="/timer" element={<TimerPage />} />
+          <Route path="/analytics" element={<AnalyticsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Route>
       </Routes>
