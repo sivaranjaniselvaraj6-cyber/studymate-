@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import ContinueLearning, {
   type ActiveSkill,
 } from "../components/dashboard/ContinueLearning";
@@ -9,18 +10,29 @@ import { useStudySessions } from "../hooks/useStudySessions";
 import { useSubtopics } from "../hooks/useSubtopics";
 import { calculateProgress } from "../services/subtopics";
 import {
+  DEFAULT_DAILY_GOAL_HOURS,
+  getDailyGoalHours,
+} from "../services/settings";
+import {
   hoursRemaining,
   secondsToHours,
   totalSecondsForSkill,
   totalSecondsToday,
 } from "../utils/studyTime";
 
-const DAILY_GOAL_HOURS = 4;
-
 export default function DashboardPage() {
   const { skills, loading: skillsLoading } = useSkills();
   const { subtopics, loading: subtopicsLoading } = useSubtopics();
   const { sessions, loading: sessionsLoading } = useStudySessions();
+  const [goalHours, setGoalHours] = useState(DEFAULT_DAILY_GOAL_HOURS);
+
+  useEffect(() => {
+    getDailyGoalHours()
+      .then(setGoalHours)
+      .catch(() => {
+        // Keep the default goal if settings can't be loaded.
+      });
+  }, []);
 
   const loading = skillsLoading || subtopicsLoading || sessionsLoading;
 
@@ -28,7 +40,7 @@ export default function DashboardPage() {
   const todayHours = secondsToHours(todaySeconds);
   const todayPercent = Math.min(
     100,
-    Math.round((todayHours / DAILY_GOAL_HOURS) * 100),
+    Math.round((todayHours / goalHours) * 100),
   );
 
   const totalHours = secondsToHours(
@@ -66,7 +78,7 @@ export default function DashboardPage() {
   return (
     <div className="pb-16">
       <DashboardHeader />
-      <DailyProgress studiedHours={todayHours} goalHours={DAILY_GOAL_HOURS} />
+      <DailyProgress studiedHours={todayHours} goalHours={goalHours} />
       <StatsRow stats={stats} />
       {loading ? (
         <p className="px-10 pt-16 text-sapphire-600">Loading your dashboard…</p>
