@@ -3,6 +3,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AppShell from "./components/layout/AppShell";
 import DashboardPage from "./pages/DashboardPage";
 import SignInPage from "./pages/SignInPage";
+import SkillsPage from "./pages/SkillsPage";
 import WelcomePage from "./pages/WelcomePage";
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
           }
         >
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

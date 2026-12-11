@@ -27,7 +27,7 @@ export async function listSkills(): Promise<Skill[]> {
     .select(columns)
     .order("created_at", { ascending: false });
 
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return (data ?? []).map(toSkill);
 }
 
@@ -48,6 +48,6 @@ export async function createSkill(input: NewSkill): Promise<Skill> {
     .select(columns)
     .single();
 
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return toSkill(data);
 }
