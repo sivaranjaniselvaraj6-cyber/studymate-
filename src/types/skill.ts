@@ -18,3 +18,19 @@ export type Subtopic = {
   completed: boolean;
   position: number;
 };
+export type StudySession = {
+  id: string;
+  skillId: string | null;
+  subtopicId: string | null;
+  durationSeconds: number;
+  startedAt: string;
+  endedAt: string;
+};
+
+export type NewStudySession = {
+  skillId?: string | null;
+  subtopicId?: string | null;
+  durationSeconds: number;
+  startedAt: Date;
+  endedAt: Date;
+};
