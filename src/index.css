@@ -2,20 +2,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* Royal Sapphire (from the PRD) */
-  --color-sapphire-950: #080f2b;
-  --color-sapphire-900: #101d49;
-  --color-sapphire-800: #1d3478;
-  --color-sapphire-600: #4269c8;
-  --color-sapphire-300: #91a9f5;
-  --color-sapphire-100: #d8e2ff;
+  /* Pink palette. The token names still say "sapphire" for now, so pages don't need to change. */
+  --color-sapphire-950: #3a0b26;
+  --color-sapphire-900: #7a1550;
+  --color-sapphire-800: #a3125f;
+  --color-sapphire-600: #b5306b;
+  --color-sapphire-300: #ff7db9;
+  --color-sapphire-100: #ffe3f1;
 
-  /* Accent: used only for primary actions and active states */
-  --color-accent: #c2187a;
+  --color-accent: #d92d7a;
 
-  /* Neutral surfaces: a warm off-white, closer to the reference than pure white */
-  --color-paper: #f7f5f0;
-  --color-ink: #0f1330;
+  --color-paper: #fff5fa;
+  --color-ink: #3a0b26;
+
   --font-display: "Fraunces", serif;
   --font-sans: "Manrope", system-ui, sans-serif;
 }
