@@ -5,7 +5,7 @@ import { useSubtopics } from "../hooks/useSubtopics";
 import { saveStudySession } from "../services/studySessions";
 
 const selectClass =
-  "rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 text-ink focus:border-sapphire-600 focus:outline-none disabled:opacity-60";
+  "rounded-lg border border-brand-100 bg-white px-3 py-2.5 text-ink focus:border-brand-600 focus:outline-none disabled:opacity-60";
 
 function formatTime(totalSeconds: number) {
   const h = Math.floor(totalSeconds / 3600);
@@ -75,12 +75,12 @@ export default function TimerPage() {
 
   return (
     <div className="px-10 pt-6 pb-16">
-      <div className="flex items-center justify-between border-b border-sapphire-100 pb-3 text-xs font-medium uppercase tracking-widest text-sapphire-600">
+      <div className="flex items-center justify-between border-b border-brand-100 pb-3 text-xs font-medium uppercase tracking-widest text-brand-600">
         <span>Focus timer</span>
         <span>{timer.status}</span>
       </div>
 
-      <h1 className="font-display mt-12 text-6xl font-bold text-sapphire-950">
+      <h1 className="font-display mt-12 text-6xl font-bold text-brand-950">
         Focus
       </h1>
 
@@ -108,7 +108,7 @@ export default function TimerPage() {
         {skillId && (
           <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
             Subtopic{" "}
-            <span className="font-normal text-sapphire-600">(optional)</span>
+            <span className="font-normal text-brand-600">(optional)</span>
             <select
               value={subtopicId}
               disabled={locked}
@@ -127,7 +127,7 @@ export default function TimerPage() {
       </div>
 
       <p
-        className="font-display mt-16 text-8xl font-bold tabular-nums text-sapphire-950"
+        className="font-display mt-16 text-8xl font-bold tabular-nums text-brand-950"
         aria-live="off"
       >
         {formatTime(timer.elapsedSeconds)}
@@ -148,7 +148,7 @@ export default function TimerPage() {
           <button
             type="button"
             onClick={timer.pause}
-            className="rounded-full border border-sapphire-900 px-8 py-3 font-medium text-sapphire-900"
+            className="rounded-full border border-brand-900 px-8 py-3 font-medium text-brand-900"
           >
             Pause
           </button>
@@ -169,7 +169,7 @@ export default function TimerPage() {
             type="button"
             onClick={handleFinish}
             disabled={saving}
-            className="rounded-full border border-sapphire-900 px-8 py-3 font-medium text-sapphire-900 disabled:opacity-60"
+            className="rounded-full border border-brand-900 px-8 py-3 font-medium text-brand-900 disabled:opacity-60"
           >
             Finish and save
           </button>
@@ -183,14 +183,14 @@ export default function TimerPage() {
             type="button"
             onClick={() => save(pending)}
             disabled={saving}
-            className="text-sm font-medium text-sapphire-900 underline underline-offset-4"
+            className="text-sm font-medium text-brand-900 underline underline-offset-4"
           >
             Try saving again
           </button>
         </div>
       )}
 
-      {message && <p className="mt-8 text-sm text-sapphire-600">{message}</p>}
+      {message && <p className="mt-8 text-sm text-brand-600">{message}</p>}
     </div>
   );
 }

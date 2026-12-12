@@ -23,8 +23,8 @@ function formatDay(key: string, todayKey: string): string {
 
 const priorityClass: Record<StudyTask["priority"], string> = {
   high: "text-accent",
-  medium: "text-sapphire-600",
-  low: "text-sapphire-600",
+  medium: "text-brand-600",
+  low: "text-brand-600",
 };
 
 export default function PlannerPage() {
@@ -76,7 +76,7 @@ export default function PlannerPage() {
 
   return (
     <div className="px-10 pt-6 pb-16">
-      <div className="flex items-center justify-between border-b border-sapphire-100 pb-3 text-xs font-medium uppercase tracking-widest text-sapphire-600">
+      <div className="flex items-center justify-between border-b border-brand-100 pb-3 text-xs font-medium uppercase tracking-widest text-brand-600">
         <span>Study planner</span>
         <span>
           {doneCount} of {tasks.length} done
@@ -84,7 +84,7 @@ export default function PlannerPage() {
       </div>
 
       <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
-        <h1 className="font-display text-6xl font-bold text-sapphire-950">
+        <h1 className="font-display text-6xl font-bold text-brand-950">
           Planner
         </h1>
         {!showForm && (
@@ -111,7 +111,7 @@ export default function PlannerPage() {
           <button
             type="button"
             onClick={() => setShowForm(false)}
-            className="mt-4 text-sm text-sapphire-600 underline underline-offset-4"
+            className="mt-4 text-sm text-brand-600 underline underline-offset-4"
           >
             Cancel
           </button>
@@ -119,7 +119,7 @@ export default function PlannerPage() {
       )}
 
       <section aria-label="Planned tasks" className="mt-16">
-        {loading && <p className="text-sapphire-600">Loading your plan…</p>}
+        {loading && <p className="text-brand-600">Loading your plan…</p>}
 
         {!loading && error && <p className="text-sm text-accent">{error}</p>}
 
@@ -143,16 +143,16 @@ export default function PlannerPage() {
 
             return (
               <div key={dateKey} className="mb-12">
-                <div className="flex items-baseline justify-between border-b border-sapphire-100 pb-2">
-                  <h2 className="font-display text-2xl font-bold text-sapphire-950">
+                <div className="flex items-baseline justify-between border-b border-brand-100 pb-2">
+                  <h2 className="font-display text-2xl font-bold text-brand-950">
                     {formatDay(dateKey, todayKey)}
                   </h2>
-                  <span className="text-sm text-sapphire-600">
+                  <span className="text-sm text-brand-600">
                     {plannedMinutes} min planned
                   </span>
                 </div>
 
-                <ul className="divide-y divide-sapphire-100">
+                <ul className="divide-y divide-brand-100">
                   {dayTasks.map((task) => {
                     const skillName = task.skillId
                       ? skillNames.get(task.skillId)
@@ -168,20 +168,20 @@ export default function PlannerPage() {
                           checked={task.completed}
                           onChange={() => handleToggle(task)}
                           aria-label={`Mark ${task.title} as done`}
-                          className="h-4 w-4 accent-sapphire-900"
+                          className="h-4 w-4 accent-brand-900"
                         />
 
                         <div className="min-w-0 flex-1">
                           <p
                             className={
                               task.completed
-                                ? "text-sapphire-600 line-through"
+                                ? "text-brand-600 line-through"
                                 : "text-ink"
                             }
                           >
                             {task.title}
                           </p>
-                          <p className="mt-1 text-xs text-sapphire-600">
+                          <p className="mt-1 text-xs text-brand-600">
                             {task.plannedMinutes} min ·{" "}
                             <span className={priorityClass[task.priority]}>
                               {task.priority}
@@ -193,7 +193,7 @@ export default function PlannerPage() {
                         <button
                           type="button"
                           onClick={() => handleRemove(task.id)}
-                          className="text-xs text-sapphire-600 hover:text-accent"
+                          className="text-xs text-brand-600 hover:text-accent"
                         >
                           Remove
                         </button>

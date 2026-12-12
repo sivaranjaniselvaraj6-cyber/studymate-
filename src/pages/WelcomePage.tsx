@@ -9,16 +9,14 @@ export default function WelcomePage() {
 
   return (
     <main className="flex min-h-screen flex-col items-start justify-center p-10">
-      <p className="text-sm font-medium uppercase tracking-widest text-sapphire-600">
+      <p className="text-sm font-medium uppercase tracking-widest text-brand-600">
         StudyMate
       </p>
       <blockquote className="mt-6 max-w-3xl">
-        <p className="font-display text-5xl font-bold leading-tight text-sapphire-950">
+        <p className="font-display text-5xl font-bold leading-tight text-brand-950">
           “{quote.text}”
         </p>
-        <footer className="mt-6 text-sm text-sapphire-600">
-          {quote.author}
-        </footer>
+        <footer className="mt-6 text-sm text-brand-600">{quote.author}</footer>
       </blockquote>
       <button
         type="button"

@@ -4,7 +4,7 @@ import { signOut } from "../services/auth";
 import { getDailyGoalHours, saveDailyGoalHours } from "../services/settings";
 
 const inputClass =
-  "w-32 rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 text-ink focus:border-sapphire-600 focus:outline-none";
+  "w-32 rounded-lg border border-brand-100 bg-white px-3 py-2.5 text-ink focus:border-brand-600 focus:outline-none";
 
 export default function SettingsPage() {
   const navigate = useNavigate();
@@ -49,21 +49,21 @@ export default function SettingsPage() {
 
   return (
     <div className="px-10 pt-6 pb-16">
-      <div className="border-b border-sapphire-100 pb-3 text-xs font-medium uppercase tracking-widest text-sapphire-600">
+      <div className="border-b border-brand-100 pb-3 text-xs font-medium uppercase tracking-widest text-brand-600">
         Settings
       </div>
 
-      <h1 className="font-display mt-12 text-6xl font-bold text-sapphire-950">
+      <h1 className="font-display mt-12 text-6xl font-bold text-brand-950">
         Settings
       </h1>
 
       <section
         aria-labelledby="goal-title"
-        className="mt-12 max-w-xl border-t border-sapphire-100 pt-6"
+        className="mt-12 max-w-xl border-t border-brand-100 pt-6"
       >
         <h2
           id="goal-title"
-          className="text-xs font-medium uppercase tracking-widest text-sapphire-600"
+          className="text-xs font-medium uppercase tracking-widest text-brand-600"
         >
           Daily study goal
         </h2>
@@ -72,7 +72,7 @@ export default function SettingsPage() {
         </p>
 
         {loading ? (
-          <p className="mt-6 text-sapphire-600">Loading…</p>
+          <p className="mt-6 text-brand-600">Loading…</p>
         ) : (
           <form
             onSubmit={handleSave}
@@ -101,24 +101,24 @@ export default function SettingsPage() {
           </form>
         )}
 
-        {message && <p className="mt-4 text-sm text-sapphire-600">{message}</p>}
+        {message && <p className="mt-4 text-sm text-brand-600">{message}</p>}
         {error && <p className="mt-4 text-sm text-accent">{error}</p>}
       </section>
 
       <section
         aria-labelledby="account-title"
-        className="mt-16 max-w-xl border-t border-sapphire-100 pt-6"
+        className="mt-16 max-w-xl border-t border-brand-100 pt-6"
       >
         <h2
           id="account-title"
-          className="text-xs font-medium uppercase tracking-widest text-sapphire-600"
+          className="text-xs font-medium uppercase tracking-widest text-brand-600"
         >
           Account
         </h2>
         <button
           type="button"
           onClick={handleSignOut}
-          className="mt-6 text-sm font-medium text-sapphire-900 underline underline-offset-4"
+          className="mt-6 text-sm font-medium text-brand-900 underline underline-offset-4"
         >
           Sign out
         </button>

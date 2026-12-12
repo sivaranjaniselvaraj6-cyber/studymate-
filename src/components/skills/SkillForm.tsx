@@ -7,7 +7,7 @@ type Props = {
 };
 
 const inputClass =
-  "rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 font-normal text-ink focus:border-sapphire-600 focus:outline-none";
+  "rounded-lg border border-brand-100 bg-white px-3 py-2.5 font-normal text-ink focus:border-brand-600 focus:outline-none";
 
 export default function SkillForm({ onSubmit, onCancel }: Props) {
   const [name, setName] = useState("");
@@ -44,7 +44,7 @@ export default function SkillForm({ onSubmit, onCancel }: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex max-w-xl flex-col gap-5 border-t border-sapphire-100 pt-6"
+      className="flex max-w-xl flex-col gap-5 border-t border-brand-100 pt-6"
     >
       <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
         Skill name
@@ -61,7 +61,7 @@ export default function SkillForm({ onSubmit, onCancel }: Props) {
 
       <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
         Description{" "}
-        <span className="font-normal text-sapphire-600">(optional)</span>
+        <span className="font-normal text-brand-600">(optional)</span>
         <textarea
           rows={3}
           value={description}
@@ -72,7 +72,7 @@ export default function SkillForm({ onSubmit, onCancel }: Props) {
 
       <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
         Estimated hours{" "}
-        <span className="font-normal text-sapphire-600">(optional)</span>
+        <span className="font-normal text-brand-600">(optional)</span>
         <input
           type="number"
           min={0}
@@ -96,7 +96,7 @@ export default function SkillForm({ onSubmit, onCancel }: Props) {
         <button
           type="button"
           onClick={onCancel}
-          className="text-sm text-sapphire-600 underline underline-offset-4"
+          className="text-sm text-brand-600 underline underline-offset-4"
         >
           Cancel
         </button>

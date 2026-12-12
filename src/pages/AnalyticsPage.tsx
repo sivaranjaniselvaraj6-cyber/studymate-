@@ -31,17 +31,17 @@ export default function AnalyticsPage() {
 
   return (
     <div className="px-10 pt-6 pb-16">
-      <div className="flex items-center justify-between border-b border-sapphire-100 pb-3 text-xs font-medium uppercase tracking-widest text-sapphire-600">
+      <div className="flex items-center justify-between border-b border-brand-100 pb-3 text-xs font-medium uppercase tracking-widest text-brand-600">
         <span>Progress &amp; analytics</span>
         <span>Last 7 days</span>
       </div>
 
-      <h1 className="font-display mt-12 text-6xl font-bold text-sapphire-950">
+      <h1 className="font-display mt-12 text-6xl font-bold text-brand-950">
         Analytics
       </h1>
 
       {loading && (
-        <p className="mt-12 text-sapphire-600">Loading your progress…</p>
+        <p className="mt-12 text-brand-600">Loading your progress…</p>
       )}
       {!loading && error && (
         <p className="mt-12 text-sm text-accent">{error}</p>
@@ -49,28 +49,28 @@ export default function AnalyticsPage() {
 
       {!loading && !error && (
         <>
-          <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-sapphire-100 pt-6 md:grid-cols-3">
+          <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-brand-100 pt-6 md:grid-cols-3">
             <div>
-              <dt className="text-xs font-medium uppercase tracking-widest text-sapphire-600">
+              <dt className="text-xs font-medium uppercase tracking-widest text-brand-600">
                 Hours this week
               </dt>
-              <dd className="font-display mt-2 text-3xl font-bold text-sapphire-950">
+              <dd className="font-display mt-2 text-3xl font-bold text-brand-950">
                 {weekHours.toFixed(1)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-widest text-sapphire-600">
+              <dt className="text-xs font-medium uppercase tracking-widest text-brand-600">
                 Total hours
               </dt>
-              <dd className="font-display mt-2 text-3xl font-bold text-sapphire-950">
+              <dd className="font-display mt-2 text-3xl font-bold text-brand-950">
                 {totalHours.toFixed(1)}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-widest text-sapphire-600">
+              <dt className="text-xs font-medium uppercase tracking-widest text-brand-600">
                 Tasks completed
               </dt>
-              <dd className="font-display mt-2 text-3xl font-bold text-sapphire-950">
+              <dd className="font-display mt-2 text-3xl font-bold text-brand-950">
                 {rate}%
               </dd>
             </div>
@@ -79,21 +79,21 @@ export default function AnalyticsPage() {
           <section aria-labelledby="week-title" className="mt-16">
             <h2
               id="week-title"
-              className="text-xs font-medium uppercase tracking-widest text-sapphire-600"
+              className="text-xs font-medium uppercase tracking-widest text-brand-600"
             >
               Study hours per day
             </h2>
-            <div className="mt-6 flex h-56 items-end gap-4 border-b border-sapphire-100">
+            <div className="mt-6 flex h-56 items-end gap-4 border-b border-brand-100">
               {days.map((day) => (
                 <div
                   key={day.key}
                   className="flex h-full flex-1 flex-col items-center justify-end gap-2"
                 >
-                  <span className="text-xs text-sapphire-600">
+                  <span className="text-xs text-brand-600">
                     {day.hours > 0 ? day.hours.toFixed(1) : ""}
                   </span>
                   <div
-                    className="w-full rounded-t-sm bg-sapphire-800"
+                    className="w-full rounded-t-sm bg-brand-800"
                     style={{
                       height: `${(day.hours / maxDay) * 100}%`,
                       minHeight: day.hours > 0 ? "4px" : "0",
@@ -107,7 +107,7 @@ export default function AnalyticsPage() {
               {days.map((day) => (
                 <span
                   key={day.key}
-                  className="flex-1 text-center text-xs text-sapphire-600"
+                  className="flex-1 text-center text-xs text-brand-600"
                 >
                   {day.label}
                 </span>
@@ -118,7 +118,7 @@ export default function AnalyticsPage() {
           <section aria-labelledby="skill-title" className="mt-16 max-w-2xl">
             <h2
               id="skill-title"
-              className="text-xs font-medium uppercase tracking-widest text-sapphire-600"
+              className="text-xs font-medium uppercase tracking-widest text-brand-600"
             >
               Hours by skill
             </h2>
@@ -134,13 +134,13 @@ export default function AnalyticsPage() {
                     <li key={item.skillId ?? "general"}>
                       <div className="flex items-baseline justify-between text-sm text-ink">
                         <span>{label}</span>
-                        <span className="text-sapphire-600">
+                        <span className="text-brand-600">
                           {item.hours.toFixed(1)} h
                         </span>
                       </div>
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-sapphire-100">
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-brand-100">
                         <div
-                          className="h-full rounded-full bg-sapphire-800"
+                          className="h-full rounded-full bg-brand-800"
                           style={{ width: `${(item.hours / maxSkill) * 100}%` }}
                         />
                       </div>

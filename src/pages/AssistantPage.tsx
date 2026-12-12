@@ -31,12 +31,12 @@ export default function AssistantPage() {
 
   return (
     <div className="px-10 pt-6 pb-16">
-      <div className="flex items-center justify-between border-b border-sapphire-100 pb-3 text-xs font-medium uppercase tracking-widest text-sapphire-600">
+      <div className="flex items-center justify-between border-b border-brand-100 pb-3 text-xs font-medium uppercase tracking-widest text-brand-600">
         <span>Study assistant</span>
         <span>Ask anything you're studying</span>
       </div>
 
-      <h1 className="font-display mt-12 text-6xl font-bold text-sapphire-950">
+      <h1 className="font-display mt-12 text-6xl font-bold text-brand-950">
         Assistant
       </h1>
 
@@ -46,11 +46,11 @@ export default function AssistantPage() {
       >
         <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
           Studying{" "}
-          <span className="font-normal text-sapphire-600">(optional)</span>
+          <span className="font-normal text-brand-600">(optional)</span>
           <select
             value={skillId}
             onChange={(e) => setSkillId(e.target.value)}
-            className="rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 text-ink focus:border-sapphire-600 focus:outline-none sm:max-w-xs"
+            className="rounded-lg border border-brand-100 bg-white px-3 py-2.5 text-ink focus:border-brand-600 focus:outline-none sm:max-w-xs"
           >
             <option value="">No specific skill</option>
             {skills.map((skill) => (
@@ -70,7 +70,7 @@ export default function AssistantPage() {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="e.g. Explain deadlock prevention with a simple example"
-            className="rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 font-normal text-ink focus:border-sapphire-600 focus:outline-none"
+            className="rounded-lg border border-brand-100 bg-white px-3 py-2.5 font-normal text-ink focus:border-brand-600 focus:outline-none"
           />
         </label>
 
@@ -90,7 +90,7 @@ export default function AssistantPage() {
       {reply && (
         <section
           aria-label="Assistant reply"
-          className="mt-12 max-w-3xl border-t border-sapphire-100 pt-8"
+          className="mt-12 max-w-3xl border-t border-brand-100 pt-8"
         >
           <p className="whitespace-pre-wrap leading-relaxed text-ink">
             {reply}

@@ -81,7 +81,7 @@ export default function DashboardPage() {
       <DailyProgress studiedHours={todayHours} goalHours={goalHours} />
       <StatsRow stats={stats} />
       {loading ? (
-        <p className="px-10 pt-16 text-sapphire-600">Loading your dashboard…</p>
+        <p className="px-10 pt-16 text-brand-600">Loading your dashboard…</p>
       ) : (
         <ContinueLearning skills={activeSkills} />
       )}

@@ -8,7 +8,7 @@ type Props = {
 };
 
 const inputClass =
-  "rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 text-ink focus:border-sapphire-600 focus:outline-none";
+  "rounded-lg border border-brand-100 bg-white px-3 py-2.5 text-ink focus:border-brand-600 focus:outline-none";
 
 export default function TaskForm({ skills, defaultDate, onSubmit }: Props) {
   const [title, setTitle] = useState("");
@@ -51,7 +51,7 @@ export default function TaskForm({ skills, defaultDate, onSubmit }: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-5 border-t border-sapphire-100 pt-6"
+      className="flex flex-col gap-5 border-t border-brand-100 pt-6"
     >
       <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
         Task
@@ -106,8 +106,7 @@ export default function TaskForm({ skills, defaultDate, onSubmit }: Props) {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
-          Skill{" "}
-          <span className="font-normal text-sapphire-600">(optional)</span>
+          Skill <span className="font-normal text-brand-600">(optional)</span>
           <select
             value={skillId}
             onChange={(e) => setSkillId(e.target.value)}

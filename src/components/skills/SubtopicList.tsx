@@ -9,7 +9,7 @@ type Props = {
 };
 
 const inputClass =
-  "flex-1 rounded-lg border border-sapphire-100 bg-white px-3 py-2 text-sm text-ink focus:border-sapphire-600 focus:outline-none";
+  "flex-1 rounded-lg border border-brand-100 bg-white px-3 py-2 text-sm text-ink focus:border-brand-600 focus:outline-none";
 
 export default function SubtopicList({
   subtopics,
@@ -36,7 +36,7 @@ export default function SubtopicList({
   return (
     <div className="mt-4 flex flex-col gap-3">
       {subtopics.length === 0 && (
-        <p className="text-sm text-sapphire-600">
+        <p className="text-sm text-brand-600">
           No subtopics yet. Break this skill into smaller topics.
         </p>
       )}
@@ -52,11 +52,11 @@ export default function SubtopicList({
                 type="checkbox"
                 checked={subtopic.completed}
                 onChange={(e) => onToggle(subtopic.id, e.target.checked)}
-                className="h-4 w-4 accent-sapphire-900"
+                className="h-4 w-4 accent-brand-900"
               />
               <span
                 className={
-                  subtopic.completed ? "text-sapphire-600 line-through" : ""
+                  subtopic.completed ? "text-brand-600 line-through" : ""
                 }
               >
                 {subtopic.name}
@@ -65,7 +65,7 @@ export default function SubtopicList({
             <button
               type="button"
               onClick={() => onDelete(subtopic.id)}
-              className="text-xs text-sapphire-600 hover:text-accent"
+              className="text-xs text-brand-600 hover:text-accent"
             >
               Remove
             </button>
@@ -85,7 +85,7 @@ export default function SubtopicList({
         <button
           type="submit"
           disabled={draft.trim().length === 0}
-          className="text-sm font-medium text-sapphire-900 underline underline-offset-4 disabled:opacity-40"
+          className="text-sm font-medium text-brand-900 underline underline-offset-4 disabled:opacity-40"
         >
           Add
         </button>

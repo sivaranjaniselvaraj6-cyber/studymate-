@@ -39,10 +39,10 @@ export default function SignInPage() {
   return (
     <main className="flex min-h-screen items-center justify-center p-8">
       <div className="w-full max-w-sm">
-        <p className="text-sm font-medium uppercase tracking-widest text-sapphire-600">
+        <p className="text-sm font-medium uppercase tracking-widest text-brand-600">
           StudyMate
         </p>
-        <h1 className="font-display mt-4 text-4xl font-bold text-sapphire-950">
+        <h1 className="font-display mt-4 text-4xl font-bold text-brand-950">
           {isSignIn ? "Sign in" : "Create account"}
         </h1>
 
@@ -56,7 +56,7 @@ export default function SignInPage() {
                 maxLength={60}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 font-normal focus:border-sapphire-600 focus:outline-none"
+                className="rounded-lg border border-brand-100 bg-white px-3 py-2.5 font-normal focus:border-brand-600 focus:outline-none"
               />
             </label>
           )}
@@ -67,7 +67,7 @@ export default function SignInPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 font-normal focus:border-sapphire-600 focus:outline-none"
+              className="rounded-lg border border-brand-100 bg-white px-3 py-2.5 font-normal focus:border-brand-600 focus:outline-none"
             />
           </label>
 
@@ -79,7 +79,7 @@ export default function SignInPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 font-normal focus:border-sapphire-600 focus:outline-none"
+              className="rounded-lg border border-brand-100 bg-white px-3 py-2.5 font-normal focus:border-brand-600 focus:outline-none"
             />
           </label>
 
@@ -100,7 +100,7 @@ export default function SignInPage() {
             setMode(isSignIn ? "signup" : "signin");
             setError(null);
           }}
-          className="mt-6 text-sm text-sapphire-600 underline underline-offset-4"
+          className="mt-6 text-sm text-brand-600 underline underline-offset-4"
         >
           {isSignIn
             ? "New here? Create an account"

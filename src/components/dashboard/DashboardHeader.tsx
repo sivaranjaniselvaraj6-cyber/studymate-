@@ -17,14 +17,14 @@ export default function DashboardHeader() {
   }, []);
   return (
     <header className="px-10 pt-6 pb-12">
-      <div className="flex items-center justify-between border-b border-sapphire-100 pb-3 text-xs font-medium uppercase tracking-widest text-sapphire-600">
+      <div className="flex items-center justify-between border-b border-brand-100 pb-3 text-xs font-medium uppercase tracking-widest text-brand-600">
         <span>Dashboard · This week</span>
         <span>{formatToday(today)}</span>
       </div>
 
       <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
         <div>
-          <h1 className="font-display text-6xl font-bold text-sapphire-950">
+          <h1 className="font-display text-6xl font-bold text-brand-950">
             {getGreeting(today)}
             {firstName ? `, ${firstName}` : ""}.
           </h1>

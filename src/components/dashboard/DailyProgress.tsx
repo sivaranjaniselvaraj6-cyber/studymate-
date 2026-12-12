@@ -12,10 +12,10 @@ export default function DailyProgress({ studiedHours, goalHours }: Props) {
 
   return (
     <section aria-labelledby="daily-progress-title" className="px-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-sapphire-100 pt-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-brand-100 pt-6">
         <h2
           id="daily-progress-title"
-          className="text-xs font-medium uppercase tracking-widest text-sapphire-600"
+          className="text-xs font-medium uppercase tracking-widest text-brand-600"
         >
           Today
         </h2>
@@ -27,10 +27,10 @@ export default function DailyProgress({ studiedHours, goalHours }: Props) {
       </div>
 
       <div className="mt-6 flex items-end gap-6">
-        <p className="font-display text-7xl font-bold leading-none text-sapphire-950">
+        <p className="font-display text-7xl font-bold leading-none text-brand-950">
           {studiedHours.toFixed(1)}
         </p>
-        <p className="pb-2 text-lg text-sapphire-600">of {goalHours} hours</p>
+        <p className="pb-2 text-lg text-brand-600">of {goalHours} hours</p>
       </div>
 
       <div
@@ -38,14 +38,14 @@ export default function DailyProgress({ studiedHours, goalHours }: Props) {
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="mt-8 h-2 w-full overflow-hidden rounded-full bg-sapphire-100"
+        className="mt-8 h-2 w-full overflow-hidden rounded-full bg-brand-100"
       >
         <div
-          className="h-full rounded-full bg-sapphire-900 transition-[width] duration-500"
+          className="h-full rounded-full bg-brand-900 transition-[width] duration-500"
           style={{ width: `${percent}%` }}
         />
       </div>
-      <p className="mt-2 text-right text-xs text-sapphire-600">{percent}%</p>
+      <p className="mt-2 text-right text-xs text-brand-600">{percent}%</p>
     </section>
   );
 }

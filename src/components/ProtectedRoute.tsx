@@ -27,7 +27,7 @@ export default function ProtectedRoute({ children }: Props) {
 
   if (status === "loading") {
     return (
-      <main className="flex min-h-screen items-center justify-center text-sapphire-600">
+      <main className="flex min-h-screen items-center justify-center text-brand-600">
         Loading…
       </main>
     );

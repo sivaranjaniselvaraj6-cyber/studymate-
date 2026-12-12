@@ -81,13 +81,13 @@ export default function HistoryPage() {
 
   return (
     <div className="px-10 pt-6 pb-16">
-      <div className="flex items-center justify-between border-b border-sapphire-100 pb-3 text-xs font-medium uppercase tracking-widest text-sapphire-600">
+      <div className="flex items-center justify-between border-b border-brand-100 pb-3 text-xs font-medium uppercase tracking-widest text-brand-600">
         <span>Study history</span>
         <span>{visible.length} records</span>
       </div>
 
       <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
-        <h1 className="font-display text-6xl font-bold text-sapphire-950">
+        <h1 className="font-display text-6xl font-bold text-brand-950">
           History
         </h1>
 
@@ -96,7 +96,7 @@ export default function HistoryPage() {
           <select
             value={skillFilter}
             onChange={(e) => setSkillFilter(e.target.value)}
-            className="rounded-lg border border-sapphire-100 bg-white px-3 py-2.5 text-ink focus:border-sapphire-600 focus:outline-none"
+            className="rounded-lg border border-brand-100 bg-white px-3 py-2.5 text-ink focus:border-brand-600 focus:outline-none"
           >
             <option value="">All records</option>
             {skills.map((skill) => (
@@ -109,7 +109,7 @@ export default function HistoryPage() {
       </div>
 
       <section aria-label="History" className="mt-16">
-        {loading && <p className="text-sapphire-600">Loading your history…</p>}
+        {loading && <p className="text-brand-600">Loading your history…</p>}
 
         {!loading && error && <p className="text-sm text-accent">{error}</p>}
 
@@ -120,7 +120,7 @@ export default function HistoryPage() {
         )}
 
         {!loading && !error && visible.length > 0 && (
-          <ul className="divide-y divide-sapphire-100 border-t border-sapphire-100">
+          <ul className="divide-y divide-brand-100 border-t border-brand-100">
             {visible.map((entry) => (
               <li
                 key={entry.id}
@@ -128,15 +128,15 @@ export default function HistoryPage() {
               >
                 <div className="min-w-0">
                   <p className="text-ink">{entry.title}</p>
-                  <p className="mt-1 text-xs uppercase tracking-widest text-sapphire-600">
+                  <p className="mt-1 text-xs uppercase tracking-widest text-brand-600">
                     {entry.kind === "session"
                       ? "Study session"
                       : "Task completed"}
                   </p>
                 </div>
                 <div className="text-right text-sm">
-                  <p className="text-sapphire-900">{entry.detail}</p>
-                  <p className="mt-1 text-xs text-sapphire-600">
+                  <p className="text-brand-900">{entry.detail}</p>
+                  <p className="mt-1 text-xs text-brand-600">
                     {formatWhen(entry.at)}
                   </p>
                 </div>
